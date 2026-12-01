@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>WARTEX Gaming Cafe | Play More. Level Up.</title>
+<style>
+:root{--bg:#090b12;--panel:#141925;--panel2:#1d2635;--text:#f5f7ff;--muted:#a8b2c5;--line:#2b3548;--accent:#9b5cff;--cyan:#27e0d0;--gold:#ffc857}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#24133d 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit}header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1160px)/2));border-bottom:1px solid var(--line);background:#090b12eF;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:950;letter-spacing:1px}.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--cyan));color:#090b12;font-size:22px}.brand b{color:var(--cyan)}
+nav{display:flex;gap:22px;font-size:13px;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--cyan)}
+main{max-width:1160px;margin:auto;padding:0 18px}
+.hero{min-height:500px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:52px 0}
+.kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);font-weight:900}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:17px 0}
+h1 span{background:linear-gradient(90deg,var(--cyan),#b77bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;line-height:1.65;color:var(--muted);max-width:540px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:11px;padding:13px 17px;font-weight:850;font-size:14px;background:linear-gradient(100deg,var(--cyan),#9dffdf);color:#071014;cursor:pointer}
+.btn.alt{background:var(--panel2);color:white;border:1px solid var(--line)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.visual{height:350px;border:1px solid #57447a;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(140deg,#24123c,#102c3c 55%,#111522);display:grid;place-items:center}
+.visual:before,.visual:after{content:"";position:absolute;border:1px solid #9b5cff66;border-radius:50%;width:280px;height:280px;box-shadow:0 0 50px #9b5cff33}
+.visual:after{width:210px;height:210px;border-color:#27e0d066}
+.console{font-size:110px;filter:drop-shadow(0 0 24px #27e0d0aa);z-index:1}
+.visual-label{position:absolute;bottom:22px;left:22px;font-size:12px;letter-spacing:2px;color:#d8eaff;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 52px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.stat strong{display:block;color:var(--cyan);font-size:19px}.stat span{color:var(--muted);font-size:12px}
+section{padding:22px 0 42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}.section-head h2{font-size:29px;margin:0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:120px}
+.game .emoji{font-size:25px}.game h3{font-size:16px;margin:12px 0 5px}.game p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:13px}
+.facilities{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.facility{padding:17px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.facility span{font-size:24px}.facility h3{font-size:14px;margin:10px 0 5px}.facility p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.location{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.address{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:17px}.address h3{margin:0 0 12px}.address p{color:var(--muted);font-size:14px;line-height:1.7}.mapbox{min-height:250px;border-radius:17px;border:1px solid var(--line);overflow:hidden;background:#151b28}
+.mapbox iframe{width:100%;height:100%;min-height:250px;border:0;filter:saturate(.8)}
+footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:760px){header{height:62px;padding:0 14px}nav{gap:12px;font-size:11px}.brand{font-size:16px}.hero{grid-template-columns:1fr;padding:44px 0 26px;min-height:0}.visual{height:240px}.console{font-size:80px}.stats{margin-bottom:30px}.games{grid-template-columns:repeat(2,1fr)}.facilities{grid-template-columns:repeat(2,1fr)}.location{grid-template-columns:1fr}.section-head h2{font-size:24px}}
+@media(max-width:390px){nav{gap:8px}.top-hide{display:none}.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">W</div>WARTEX <b>GAMING</b></div>
+ <nav><a href="#games">Games</a><a href="#setup">Setup</a><a href="#location">Location</a></nav>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="kicker">Level up your play</div>
+  <h1>ENTER THE<br><span>WARTEX ZONE.</span></h1>
+  <p>Your gaming hangout in Katrap, Badlapur. Explore popular PC and console games, enjoy the setup and visit us with your squad.</p>
+  <div class="ctas">
+   <a class="btn" href="https://maps.app.goo.gl/Spg42rGDtdED71AZA?g_st=ac" target="_blank" rel="noopener">📍 Get directions</a>
+   <a class="btn alt" href="#games">Explore games ↓</a>
+  </div>
+ </div>
+ <div class="visual"><div class="console">🎮</div><div class="visual-label">PLAY MORE · LEVEL UP · REPEAT</div></div>
+</section>
+<div class="stats">
+ <div class="stat"><strong>PC + Console</strong><span>Gaming experience</span></div>
+ <div class="stat"><strong>4 Categories</strong><span>Popular game picks</span></div>
+ <div class="stat"><strong>Katrap</strong><span>Badlapur, Maharashtra</span></div>
+</div>
+<section id="games">
+ <div class="section-head"><div><h2>GAME ZONE</h2><p>Explore popular titles across different genres.</p></div></div>
+ <div class="games">
+  <article class="game"><div class="emoji">🧱</div><h3>Minecraft</h3><p>Build, explore and create your own world.</p></article>
+  <article class="game"><div class="emoji">🚗</div><h3>Rocket League</h3><p>Fast-paced car football action.</p></article>
+  <article class="game"><div class="emoji">⚽</div><h3>EA SPORTS FC</h3><p>Football matches and friendly tournaments.</p></article>
+  <article class="game"><div class="emoji">🏎️</div><h3>Forza Horizon</h3><p>Open-world driving and racing.</p></article>
+  <article class="game"><div class="emoji">🛡️</div><h3>Fortnite</h3><p>Creative modes and team-based action.</p></article>
+  <article class="game"><div class="emoji">🎯</div><h3>Valorant</h3><p>Team strategy and tactical competition.</p></article>
+  <article class="game"><div class="emoji">🧩</div><h3>Roblox</h3><p>Discover experiences made by creators.</p></article>
+  <article class="game"><div class="emoji">🐉</div><h3>Other PC games</h3><p>Ask the cafe about more available titles.</p></article>
+  <article class="game"><div class="emoji">🕹️</div><h3>Console games</h3><p>Ask about console games and multiplayer options.</p></article>
+ </div>
+ <p class="note">Game list is a sample showcase, not a confirmed inventory. Please check with WARTEX Gaming Cafe for current availability, platforms and age ratings before visiting.</p>
+</section>
+<section id="setup">
+ <div class="section-head"><div><h2>THE EXPERIENCE</h2><p>Make every gaming session count.</p></div></div>
+ <div class="facilities">
+  <div class="facility"><span>🖥️</span><h3>Gaming PCs</h3><p>Ask about PC specifications and available seats.</p></div>
+  <div class="facility"><span>🎧</span><h3>Headsets</h3><p>Check availability of gaming audio gear.</p></div>
+  <div class="facility"><span>👥</span><h3>Play Together</h3><p>Ask about multiplayer and group sessions.</p></div>
+  <div class="facility"><span>🏆</span><h3>Challenges</h3><p>Ask the cafe about events and friendly competitions.</p></div>
+ </div>
+</section>
+<section id="location">
+ <div class="section-head"><div><h2>FIND WARTEX</h2><p>Visit us in Katrap, Badlapur.</p></div></div>
+ <div class="location">
+  <div class="address">
+   <h3>📍 WARTEX Gaming Cafe</h3>
+   <p>Shop No. 102, 1st Floor,<br>Opposite McDonald's, Katrap,<br>Badlapur, Maharashtra 421503, India.</p>
+   <a class="btn" href="https://maps.app.goo.gl/Spg42rGDtdED71AZA?g_st=ac" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+   <p class="note">Opening hours, phone number, pricing and booking details have not been provided yet.</p>
+  </div>
+  <div class="mapbox"><iframe title="Map showing WARTEX Gaming Cafe in Katrap, Badlapur" loading="lazy" src="https://www.google.com/maps?q=Wartex%20Gaming%20Cafe%2C%20Katrap%2C%20Badlapur%2C%20Maharashtra%20421503&output=embed"></iframe></div>
+ </div>
+</section>
+</main>
+<footer><strong>WARTEX GAMING CAFE</strong> · Play More. Level Up.<br>Location details supplied by the cafe owner. Game availability and facilities should be confirmed directly with the cafe.</footer>
+</body>
+</html>
