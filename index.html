@@ -35,6 +35,14 @@ section{padding:22px 0 42px}.section-head{display:flex;justify-content:space-bet
 .facilities{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .facility{padding:17px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}.facility span{font-size:24px}.facility h3{font-size:14px;margin:10px 0 5px}.facility p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
 .location{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.booking-card{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:17px;max-width:760px}
+.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.booking-form label{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.booking-form input,.booking-form select{display:block;width:100%;margin-top:7px;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0d121d;color:var(--text);font:inherit}
+.booking-form .full{grid-column:1/-1}
+.booking-form button{width:100%}
+.contact-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+@media(max-width:520px){.booking-form{grid-template-columns:1fr}.booking-form .full{grid-column:auto}}
 .address{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:17px}.address h3{margin:0 0 12px}.address p{color:var(--muted);font-size:14px;line-height:1.7}.mapbox{min-height:250px;border-radius:17px;border:1px solid var(--line);overflow:hidden;background:#151b28}
 .mapbox iframe{width:100%;height:100%;min-height:250px;border:0;filter:saturate(.8)}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
@@ -45,7 +53,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-a
 <body>
 <header>
  <div class="brand"><div class="mark">W</div>WARTEX <b>GAMING</b></div>
- <nav><a href="#games">Games</a><a href="#setup">Setup</a><a href="#location">Location</a></nav>
+ <nav><a href="#games">Games</a><a href="#setup">Setup</a><a href="#booking">Booking</a><a href="#location">Location</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -55,7 +63,7 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-a
   <p>Your gaming hangout in Katrap, Badlapur. Explore popular PC and console games, enjoy the setup and visit us with your squad.</p>
   <div class="ctas">
    <a class="btn" href="https://maps.app.goo.gl/Spg42rGDtdED71AZA?g_st=ac" target="_blank" rel="noopener">📍 Get directions</a>
-   <a class="btn alt" href="#games">Explore games ↓</a>
+   <a class="btn alt" href="#booking">Book a session ↓</a>
   </div>
  </div>
  <div class="visual"><div class="console">🎮</div><div class="visual-label">PLAY MORE · LEVEL UP · REPEAT</div></div>
@@ -89,6 +97,22 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-a
   <div class="facility"><span>🏆</span><h3>Challenges</h3><p>Ask the cafe about events and friendly competitions.</p></div>
  </div>
 </section>
+<section id="booking">
+ <div class="section-head"><div><h2>BOOK A GAMING SESSION</h2><p>Choose your preferred date and time. The cafe will confirm availability on WhatsApp.</p></div></div>
+ <div class="booking-card">
+  <form class="booking-form" id="bookingForm">
+   <label>Your name<input id="customerName" type="text" placeholder="Enter your name" required></label>
+   <label>Mobile number<input id="customerPhone" type="tel" placeholder="Your contact number" required></label>
+   <label>Date<input id="bookingDate" type="date" required></label>
+   <label>Preferred start time<input id="bookingTime" type="time" required></label>
+   <label>Session duration<select id="bookingDuration"><option value="1 hour">1 hour</option><option value="2 hours">2 hours</option><option value="3 hours">3 hours</option><option value="4 hours">4 hours</option></select></label>
+   <label>Players / seats<select id="bookingPlayers"><option value="1 player">1 player</option><option value="2 players">2 players</option><option value="3 players">3 players</option><option value="4 players">4 players</option><option value="5+ players">5+ players</option></select></label>
+   <label class="full">Game or special request (optional)<input id="bookingGame" type="text" placeholder="e.g. Valorant, FC, multiplayer"></label>
+   <div class="full"><button class="btn" type="submit">🎮 Request booking on WhatsApp</button><p class="note">This sends a booking request, not an instant confirmed reservation. Your slot is confirmed only after the cafe replies.</p></div>
+  </form>
+  <div class="contact-line"><strong>Call the cafe:</strong> <a class="btn alt" href="tel:+917709633869">📞 +91 77096 33869</a><a class="btn alt" href="https://wa.me/917709633869" target="_blank" rel="noopener">WhatsApp us ↗</a></div>
+ </div>
+</section>
 <section id="location">
  <div class="section-head"><div><h2>FIND WARTEX</h2><p>Visit us in Katrap, Badlapur.</p></div></div>
  <div class="location">
@@ -96,12 +120,31 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding:25px 18px;text-a
    <h3>📍 WARTEX Gaming Cafe</h3>
    <p>Shop No. 102, 1st Floor,<br>Opposite McDonald's, Katrap,<br>Badlapur, Maharashtra 421503, India.</p>
    <a class="btn" href="https://maps.app.goo.gl/Spg42rGDtdED71AZA?g_st=ac" target="_blank" rel="noopener">Open in Google Maps ↗</a>
-   <p class="note">Opening hours, phone number, pricing and booking details have not been provided yet.</p>
+   <p><strong>Phone:</strong> <a href="tel:+917709633869">+91 77096 33869</a></p>
+   <p class="note">Booking requests are subject to confirmation by the cafe. Please contact the cafe for current prices and opening hours.</p>
   </div>
   <div class="mapbox"><iframe title="Map showing WARTEX Gaming Cafe in Katrap, Badlapur" loading="lazy" src="https://www.google.com/maps?q=Wartex%20Gaming%20Cafe%2C%20Katrap%2C%20Badlapur%2C%20Maharashtra%20421503&output=embed"></iframe></div>
  </div>
 </section>
 </main>
 <footer><strong>WARTEX GAMING CAFE</strong> · Play More. Level Up.<br>Location details supplied by the cafe owner. Game availability and facilities should be confirmed directly with the cafe.</footer>
+<script>
+const dateField = document.getElementById('bookingDate');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+dateField.min = localToday;
+document.getElementById('bookingForm').addEventListener('submit', function(event){
+ event.preventDefault();
+ const name = document.getElementById('customerName').value.trim();
+ const phone = document.getElementById('customerPhone').value.trim();
+ const date = dateField.value;
+ const time = document.getElementById('bookingTime').value;
+ const duration = document.getElementById('bookingDuration').value;
+ const players = document.getElementById('bookingPlayers').value;
+ const game = document.getElementById('bookingGame').value.trim() || 'Not specified';
+ const message = `Hello WARTEX Gaming Cafe! I would like to request a gaming session booking.\nName: ${name}\nMy mobile: ${phone}\nDate: ${date}\nPreferred start time: ${time}\nDuration: ${duration}\nPlayers/seats: ${players}\nGame/request: ${game}\nPlease confirm if this slot is available and share the price. Thank you!`;
+ window.open('https://wa.me/917709633869?text=' + encodeURIComponent(message), '_blank', 'noopener');
+});
+</script>
 </body>
 </html>
